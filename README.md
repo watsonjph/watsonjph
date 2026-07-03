@@ -10,7 +10,7 @@
  
  🔧 Currently Building **FubukiBot**
  
- 📖 I’m currently learning **Python, Typescript, Rust**
+ 📖 I’m currently learning **Python, Rust, Moar C#**
  
  </div>
 
