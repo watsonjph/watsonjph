@@ -34,7 +34,7 @@
 ![TypeScript](https://img.shields.io/badge/typescript-%233178C6.svg?style=for-the-badge&logo=typescript&logoColor=white)&nbsp;
 <br>
 ![Rust](https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white)&nbsp;
-<img align="right" width=400px src="https://github-readme-stats.vercel.app/api?username=watsonjph&show_icons=true&theme=algolia&locale=en" alt="watsonjph" />
+<!-- <img align="right" width=400px src="https://github-readme-stats.vercel.app/api?username=watsonjph&show_icons=true&theme=algolia&locale=en" alt="watsonjph" /> -->
 
 ###### Frontend Development:
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)&nbsp;
@@ -46,7 +46,7 @@
 ![.Net](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)&nbsp;
 ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)&nbsp;
 ![Next.js](https://img.shields.io/badge/next.js-%23000000.svg?style=for-the-badge&logo=next.js&logoColor=white)&nbsp;
-<img align="right" width=300px src="https://github-readme-stats.vercel.app/api/top-langs/?username=watsonjph&theme=algolia&layout=compact&hide=jupyter%20notebook" />
+<!-- <img align="right" width=300px src="https://github-readme-stats.vercel.app/api/top-langs/?username=watsonjph&theme=algolia&layout=compact&hide=jupyter%20notebook" /> -->
 <!-- <img align="right" width=400px src="https://github-readme-streak-stats.herokuapp.com/?user=suchxs&theme=dark" alt="suchxs" /> -->
 
 ###### Deployment & Cloud Services:
