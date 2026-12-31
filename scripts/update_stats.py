@@ -1,4 +1,4 @@
-"""Draw assets/desktop-stats.svg from live GitHub data.
+"""Draw assets/stats-bar.svg from live GitHub data.
 
 Needs GITHUB_TOKEN and GH_LOGIN.
 """
@@ -11,7 +11,7 @@ from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT = (ROOT / "scripts/jetbrainsmono-ascii.woff2.b64").read_text().strip()
-OUT = ROOT / "assets/desktop-stats.svg"
+OUT = ROOT / "assets/stats-bar.svg"
 HIDDEN_LANGUAGES = {"Jupyter Notebook"}
 TOP_LANGUAGES = 4
 COLORS = ["#f0a793", "#8fc0b1", "#d9746c", "#c3a3d6", "#8d7886"]
@@ -103,48 +103,32 @@ def text(x, y, value, size, fill="#eaddda", extra=""):
     return f'<text x="{x:.1f}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{escape(value)}</text>'
 
 
-def window(x, y, width, height, title, active=False):
-    stroke = 'stroke="url(#border)" stroke-width="3"' if active else 'stroke="#5d4c5a" stroke-width="2"'
-    return (
-        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="12" fill="#211b22" {stroke}/>'
-        + text(x + 18, y + 29, title, 15, "#a18c99")
-    )
-
-
 def render(contributions, streak, best, stars, languages):
-    out = ['<rect width="880" height="302" rx="16" fill="#3a2f38"/>']
+    out = ['<rect x="1" y="1" width="878" height="94" rx="12" fill="#211b22" stroke="#5d4c5a" stroke-width="2"/>']
     cards = [
-        (14, "~ contributions", contributions, "in the last year", "#f0a793"),
-        (302, "~ streak", streak, best, "#8fc0b1"),
-        (590, "~ stars", stars, "across my repos", "#e3868b"),
+        (28, contributions, "contributions", "#f0a793"),
+        (182, streak, best, "#8fc0b1"),
+        (354, stars, "stars", "#e3868b"),
     ]
-    for x, title, value, note, color in cards:
-        out += [
-            window(x, 14, 276, 140, title, active=x == 302),
-            text(x + 18, 92, value, 42, color, 'font-weight="700"'), text(x + 18, 130, note, 16, "#c9b4bd"),
-        ]
-    out.append(window(14, 168, 852, 120, "~ most used languages"))
-    bar, x, legend_x = [], 34.0, 34.0
-    labels = [f"{name} {percent}%" if percent else f"{name} <1%" for name, percent in languages]
-    # Shrink the legend when long language names would not fit on one line.
-    char = min(9.6, (812 - 45 * len(labels) + 26) / max(1, sum(map(len, labels))))
-    for (_, percent), label, color in zip(languages, labels, COLORS):
-        width = 812 * percent / 100
-        bar.append(f'<rect x="{x:.1f}" y="216" width="{max(2, width - 3):.1f}" height="24" fill="{color}"/>')
-        out += [
-            f'<circle cx="{legend_x + 6:.1f}" cy="264" r="6" fill="{color}"/>',
-            text(legend_x + 19, 270, label, round(char / .6, 1)),
-        ]
-        x += width
-        legend_x += 45 + len(label) * char
+    for x, value, note, color in cards:
+        out += [text(x, 48, value, 32, color, 'font-weight="700"'), text(x, 76, note, 16, "#c9b4bd")]
+    left, width = 440, 412
+    bar, x, legend_x = [], float(left), float(left)
+    for (_, percent), color in zip(languages, COLORS):
+        size = width * percent / 100
+        bar.append(f'<rect x="{x:.1f}" y="28" width="{max(2, size - 3):.1f}" height="18" fill="{color}"/>')
+        x += size
     out.append(f'<g clip-path="url(#bar)"><g class="gr">{"".join(bar)}</g></g>')
-    defs = (
-        '<defs><linearGradient id="border" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="400">'
-        '<stop stop-color="#f0a793"/><stop offset=".5" stop-color="#d9746c"/><stop offset="1" stop-color="#7fb0a2"/>'
-        '<animateTransform attributeName="gradientTransform" type="rotate" from="0 440 200" to="360 440 200" '
-        'dur="9s" repeatCount="indefinite"/></linearGradient>'
-        '<clipPath id="bar"><rect x="34" y="216" width="812" height="24" rx="7"/></clipPath></defs>'
-    )
+    named = [(n, p) for n, p in languages if n != "Other"][:3]
+    labels = [f"{n} {p}%" if p else f"{n} <1%" for n, p in named]
+    # Shrink the legend when long language names would not fit on one line.
+    char = min(9.6, (width - 34 * len(labels) + 8) / max(1, sum(map(len, labels))))
+    for label, color in zip(labels, COLORS):
+        out += [
+            f'<circle cx="{legend_x + 6:.1f}" cy="71" r="6" fill="{color}"/>',
+            text(legend_x + 18, 76, label, round(char / .6, 1)),
+        ]
+        legend_x += 34 + len(label) * char
     css = (
         f"@font-face{{font-family:mono;font-weight:100 800;src:url(data:font/woff2;base64,{FONT})}}"
         "text{font-family:mono,monospace}"
@@ -152,8 +136,10 @@ def render(contributions, streak, best, stars, languages):
         "@keyframes gr{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
     )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 302" width="880" height="302" role="img" '
-        f'aria-label="GitHub stats"><style>{css}</style>{defs}{"".join(out)}</svg>\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 96" width="880" height="96" role="img" '
+        f'aria-label="GitHub stats"><style>{css}</style>'
+        f'<defs><clipPath id="bar"><rect x="{left}" y="28" width="{width}" height="18" rx="6"/></clipPath></defs>'
+        f'{"".join(out)}</svg>\n'
     )
 
 
@@ -163,7 +149,7 @@ def main():
     total, days = fetch_contributions(login)
     streak, best = streaks(days, dt.datetime.now(dt.timezone.utc).date())
     unit = "day" if streak == 1 else "days"
-    OUT.write_text(render(f"{total:,}", f"{streak} {unit}", f"longest: {best} {'day' if best == 1 else 'days'}", f"{stars:,}", top_languages(sizes)))
+    OUT.write_text(render(f"{total:,}", f"{streak} {unit}", f"streak, best {best}", f"{stars:,}", top_languages(sizes)))
     print(f"contributions={total} streak={streak} best={best} stars={stars}")
 
 
