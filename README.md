@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/desktop.svg" width="880" alt="Tiling desktop with a girl at her PC at 3 AM. watsonjph, AI Engineer / FDE, on Arch, Windows 11 and macOS, using Neovim. Hesitation is Defeat."></p>
 
-<p align="center"><a href="https://www.corsega.dev/"><img src="assets/desktop-portfolio.svg" width="400" align="middle" alt="Open my portfolio, corsega.dev"></a> <img src="https://komarev.com/ghpvc/?username=watsonjph&label=PROFILE+VIEWS&color=d9746c&style=for-the-badge" width="240" align="middle" alt="Profile views"></p>
+<p align="center"><a href="https://www.corsega.dev/"><img src="assets/desktop-portfolio.svg" width="400" align="middle" alt="Open my portfolio, corsega.dev"></a> <img src="https://komarev.com/ghpvc/?username=watsonjph&label=profile+views&color=d9746c&style=flat" align="middle" alt="Profile views"></p>
 
 <p align="center"><img src="assets/stats-bar.svg" width="880" alt="My GitHub stats: contributions in the last year, streak, stars and most used languages"></p>
 
