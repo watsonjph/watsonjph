@@ -1,4 +1,4 @@
-"""Fill in the stats window of assets/desktop-live.svg from live GitHub data.
+"""Fill in the stats window of assets/desktop-main.svg from live GitHub data.
 
 Needs GITHUB_TOKEN and GH_LOGIN.
 """
@@ -10,7 +10,7 @@ import urllib.request
 from html import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets/desktop-live.svg"
+OUT = ROOT / "assets/desktop-main.svg"
 HIDDEN_LANGUAGES = {"Jupyter Notebook"}
 TOP_LANGUAGES = 4
 COLORS = ["#f0a793", "#8fc0b1", "#d9746c", "#c3a3d6", "#8d7886"]

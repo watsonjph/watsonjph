@@ -28,7 +28,7 @@ jobs:
         run: python3 scripts/update_stats.py
       - name: Save it if it changed
         run: |
-          git add assets/desktop-live.svg
+          git add assets/desktop-main.svg
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
