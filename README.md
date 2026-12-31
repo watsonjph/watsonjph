@@ -4,6 +4,6 @@
 
 <p align="center"><img src="assets/stats-bar.svg" width="880" alt="My GitHub stats: contributions in the last year, streak, stars and most used languages"></p>
 
-<p align="center"><img src="assets/stack-icons.svg" width="880" alt="Tech stack: LangChain, LangGraph, MCP, Hugging Face, PyTorch, Ollama, Claude Code, ChatGPT, Gemini, Antigravity, Python, TypeScript, C#, Rust, FastAPI, .NET, Node.js, React, Next.js, Drizzle, MongoDB, Postgres, Neon, Docker, AWS, GCP, Arch, Windows 11, macOS, Git, GitHub, T3 Code, Orca, Neovim, Hyprland, VS Code"></p>
+<p align="center"><img src="assets/stack-labels.svg" width="880" alt="Tech stack: LangChain, LangGraph, MCP, Hugging Face, PyTorch, Ollama, Claude Code, ChatGPT, Gemini, Antigravity, Python, TypeScript, C#, Rust, FastAPI, .NET, Node.js, React, Next.js, Drizzle, MongoDB, Postgres, Neon, Docker, AWS, GCP, Arch, Windows 11, macOS, Git, GitHub, T3 Code, Orca, Neovim, Hyprland, VS Code"></p>
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=watsonjph&label=profile+views&color=d9746c&style=flat" alt="Profile views"></p>
