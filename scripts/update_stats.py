@@ -106,13 +106,13 @@ def text(x, y, value, size, fill="#eaddda", extra=""):
 def render(contributions, streak, best, stars, languages):
     out = ['<rect x="1" y="1" width="878" height="94" rx="12" fill="#211b22" stroke="#5d4c5a" stroke-width="2"/>']
     cards = [
-        (28, contributions, "contributions", "#f0a793"),
-        (182, streak, best, "#8fc0b1"),
-        (354, stars, "stars", "#e3868b"),
+        (32, contributions, "contributions", "#f0a793"),
+        (176, streak, best, "#8fc0b1"),
+        (346, stars, "stars", "#e3868b"),
     ]
     for x, value, note, color in cards:
-        out += [text(x, 48, value, 32, color, 'font-weight="700"'), text(x, 76, note, 16, "#c9b4bd")]
-    left, width = 440, 412
+        out += [text(x, 47, value, 28, color, 'font-weight="700"'), text(x, 76, note, 16, "#c9b4bd")]
+    left, width = 424, 424
     bar, x, legend_x = [], float(left), float(left)
     for (_, percent), color in zip(languages, COLORS):
         size = width * percent / 100
@@ -122,13 +122,13 @@ def render(contributions, streak, best, stars, languages):
     named = [(n, p) for n, p in languages if n != "Other"][:3]
     labels = [f"{n} {p}%" if p else f"{n} <1%" for n, p in named]
     # Shrink the legend when long language names would not fit on one line.
-    char = min(9.6, (width - 34 * len(labels) + 8) / max(1, sum(map(len, labels))))
+    char = min(9.6, (width - 30 * len(labels) + 12) / max(1, sum(map(len, labels))))
     for label, color in zip(labels, COLORS):
         out += [
             f'<circle cx="{legend_x + 6:.1f}" cy="71" r="6" fill="{color}"/>',
             text(legend_x + 18, 76, label, round(char / .6, 1)),
         ]
-        legend_x += 34 + len(label) * char
+        legend_x += 30 + len(label) * char
     css = (
         f"@font-face{{font-family:mono;font-weight:100 800;src:url(data:font/woff2;base64,{FONT})}}"
         "text{font-family:mono,monospace}"
